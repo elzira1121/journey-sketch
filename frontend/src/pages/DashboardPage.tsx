@@ -9,7 +9,7 @@ export function DashboardPage() {
           <p className="mt-2 text-slate-600">Your trips will appear here.</p>
         </div>
         <Link
-          to="/trips/demo/planner"
+          to="/editor"
           className="rounded-md bg-route px-4 py-2 text-sm font-semibold text-white"
         >
           Open planner

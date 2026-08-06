@@ -204,13 +204,13 @@ export function LandingPage() {
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
-                to="/register"
+                to="/editor"
                 className="inline-flex justify-center rounded-full bg-[#FF7A59] px-7 py-3.5 text-sm font-black text-white shadow-[0_12px_28px_rgba(255,122,89,0.28)] transition hover:-translate-y-0.5 hover:bg-[#F26443] focus:outline-none focus:ring-2 focus:ring-[#FF7A59] focus:ring-offset-2"
               >
                 Start planning
               </Link>
               <Link
-                to="/trips/demo/planner"
+                to="/demo"
                 className="inline-flex justify-center rounded-full bg-white px-7 py-3.5 text-sm font-black text-[#2F3440] shadow-[0_10px_24px_rgba(111,82,62,0.1)] transition hover:-translate-y-0.5 hover:text-[#FF7A59] focus:outline-none focus:ring-2 focus:ring-[#8ECDF0] focus:ring-offset-2"
               >
                 Explore a sample trip
