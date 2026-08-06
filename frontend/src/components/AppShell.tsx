@@ -1,10 +1,9 @@
-import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { NavLink, Outlet } from "react-router-dom";
 
 const navItems = [
   { label: "Home", to: "/" },
-  { label: "Login", to: "/login" },
-  { label: "Register", to: "/register" },
-  { label: "Dashboard", to: "/dashboard" },
+  { label: "Create Map", to: "/editor", primary: true },
+  { label: "Demo", to: "/demo" },
 ];
 
 function LogoMark() {
@@ -31,12 +30,6 @@ function LogoMark() {
 }
 
 export function AppShell() {
-  const location = useLocation();
-  const publicNavItems =
-    location.pathname === "/"
-      ? navItems.filter((item) => item.label !== "Dashboard")
-      : navItems;
-
   return (
     <div className="min-h-screen bg-[#FFF9F2] text-ink">
       <header className="border-b border-[#F0E3D5] bg-[#FFF9F2]/90 backdrop-blur">
@@ -49,12 +42,12 @@ export function AppShell() {
             <span>JourneySketch</span>
           </NavLink>
           <div className="flex flex-wrap justify-end gap-2 text-sm font-bold">
-            {publicNavItems.map((item) => (
+            {navItems.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  item.label === "Register"
+                  item.primary
                     ? "rounded-full bg-[#FF7A59] px-4 py-2 text-white shadow-sm transition hover:bg-[#F26443]"
                     : isActive
                       ? "rounded-full px-3 py-2 text-[#FF7A59]"

@@ -1,6 +1,8 @@
 # JourneySketch
 
-JourneySketch is a full-stack travel map application foundation. This initial version includes a React frontend, a FastAPI backend, SQLAlchemy models, and Alembic migration structure.
+JourneySketch is a travel route sketching app. The current MVP lets users open the editor immediately, create and edit a travel route sketch, and save the draft on their own device.
+
+Authentication and cloud saving are intentionally not required for this MVP. Login, registration, PostgreSQL persistence, and backend-backed trip saving can be added later.
 
 ## Project Structure
 
@@ -10,7 +12,9 @@ JourneySketch/
   backend/    FastAPI, SQLAlchemy, Alembic, Pydantic
 ```
 
-## Frontend
+## Quick Start
+
+Run the frontend first. This is enough to use the current MVP editor.
 
 ```bash
 cd frontend
@@ -20,14 +24,29 @@ npm run dev
 
 The Vite app runs at `http://localhost:5173` by default.
 
-Useful commands:
+Open these routes in the browser:
+
+```text
+http://localhost:5173/         Landing page
+http://localhost:5173/editor   Public editor
+http://localhost:5173/demo     Public demo editor
+```
+
+## Frontend Commands
+
+From `frontend/`:
 
 ```bash
+npm run dev
 npm run build
 npm run preview
 ```
 
-## Backend
+Use `npm run build` before shipping frontend changes. It runs TypeScript checks and creates the production Vite build.
+
+## Backend Setup
+
+The backend is present, but it is not required to create or edit a sketch in the current MVP. Start it only when working on API or database features.
 
 Create and activate a virtual environment:
 
@@ -62,6 +81,37 @@ Health check:
 ```bash
 curl http://localhost:8000/api/health
 ```
+
+## Running Frontend And Backend Together
+
+Use two terminal windows:
+
+Terminal 1:
+
+```bash
+cd frontend
+npm run dev
+```
+
+Terminal 2:
+
+```bash
+cd backend
+source .venv/bin/activate
+uvicorn app.main:app --reload
+```
+
+Then open `http://localhost:5173/editor`.
+
+## Current MVP Behavior
+
+- Public navigation shows Home, Create Map, and Demo.
+- Create Map opens `/editor`.
+- The editor is accessible without signing in.
+- The initial sketch includes Christchurch, Lake Tekapo, Mount Cook, and Queenstown.
+- Trip title, stops, notes, route colour, label style, and canvas background are saved to `localStorage`.
+- The localStorage key is `journeysketch.editor.trip`.
+- The editor shows “Saved on this device” because there is no cloud saving yet.
 
 ## Database And Migrations
 
