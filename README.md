@@ -44,6 +44,29 @@ npm run preview
 
 Use `npm run build` before shipping frontend changes. It runs TypeScript checks and creates the production Vite build.
 
+## Map Configuration
+
+The editor works without an API key or payment method.
+
+It uses:
+
+- MapLibre GL JS for interactive map rendering
+- OpenFreeMap for the basemap
+- OpenStreetMap Nominatim for place search
+- OSRM public routing API for driving routes
+
+No environment file is required for map functionality.
+
+`VITE_MAP_STYLE_URL` is optional. If it is empty, the app uses OpenFreeMap Liberty:
+
+```bash
+VITE_MAP_STYLE_URL=
+```
+
+Required attribution is visible in the map and search UI.
+
+This MVP uses public OpenStreetMap-based services. These services are appropriate for development and portfolio demonstrations but should be replaced or self-hosted for high-volume production usage.
+
 ## Backend Setup
 
 The backend is present, but it is not required to create or edit a sketch in the current MVP. Start it only when working on API or database features.
@@ -109,7 +132,7 @@ Then open `http://localhost:5173/editor`.
 - Create Map opens `/editor`.
 - The editor is accessible without signing in.
 - The initial sketch includes Christchurch, Lake Tekapo, Mount Cook, and Queenstown.
-- Trip title, stops, notes, route colour, label style, and canvas background are saved to `localStorage`.
+- Trip title, stops, notes, coordinates, route colour, label style, canvas background, and transport mode are saved to `localStorage`.
 - The localStorage key is `journeysketch.editor.trip`.
 - The editor shows “Saved on this device” because there is no cloud saving yet.
 
