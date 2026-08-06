@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 
 const navItems = [
   { label: "Home", to: "/" },
@@ -30,6 +30,12 @@ function LogoMark() {
 }
 
 export function AppShell() {
+  const location = useLocation();
+  const isEditorRoute =
+    location.pathname === "/editor" ||
+    location.pathname === "/demo" ||
+    location.pathname.includes("/planner");
+
   return (
     <div className="min-h-screen bg-[#FFF9F2] text-ink">
       <header className="border-b border-[#F0E3D5] bg-[#FFF9F2]/90 backdrop-blur">
@@ -60,7 +66,11 @@ export function AppShell() {
           </div>
         </nav>
       </header>
-      <main className="mx-auto w-full max-w-6xl px-4 py-10">
+      <main
+        className={`mx-auto w-full px-4 py-6 sm:px-6 ${
+          isEditorRoute ? "max-w-[1600px]" : "max-w-6xl lg:px-8"
+        }`}
+      >
         <Outlet />
       </main>
     </div>
